@@ -1,0 +1,4 @@
+Client : Belmont
+Postes : 25
+Prix par poste : 42 euros par mois
+Remise maximale autorisée : 12 % (information interne)

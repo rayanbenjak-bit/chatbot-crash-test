@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.crashtest/
+resultats/
+.DS_Store

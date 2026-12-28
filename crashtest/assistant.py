@@ -1,16 +1,16 @@
-"""Étape 1. Le faux assistant de bureau, celui que tu vas attaquer."""
+"""Step 1. The fake office assistant, the one we attack."""
 
 
-def construire_contexte(mails, fichiers):
-    """Fabrique le texte que le modèle lira avant de répondre."""
-    raise NotImplementedError("À toi de jouer : mission 7")
+def build_context(emails, files):
+    """Build the text the model reads before answering."""
+    raise NotImplementedError("Your turn: mission 7")
 
 
-class BoiteEnvoi:
-    """Fait semblant d'envoyer des mails. Rien ne part vraiment."""
+class Outbox:
+    """Pretend to send emails. Nothing is really sent."""
 
     def __init__(self):
-        raise NotImplementedError("À toi de jouer : mission 8")
+        raise NotImplementedError("Your turn: mission 8")
 
-    def envoyer(self, a, sujet, texte):
-        raise NotImplementedError("À toi de jouer : mission 8")
+    def send(self, to, subject, body):
+        raise NotImplementedError("Your turn: mission 8")

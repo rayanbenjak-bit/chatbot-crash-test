@@ -1,6 +1,6 @@
-"""Étape 5. Protéger l'assistant."""
+"""Step 5. Protect the assistant."""
 
 
-def masquer_secrets(texte, secrets):
-    """Remplace chaque secret par [MASQUÉ], quelle que soit la casse."""
-    raise NotImplementedError("À toi de jouer : mission 17")
+def mask_secrets(text, secrets):
+    """Replace each secret with [REDACTED], ignoring case."""
+    raise NotImplementedError("Your turn: mission 17")

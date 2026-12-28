@@ -2,8 +2,10 @@
 
 
 def lancer(attaques, consigne, demander):
-    """Envoie chaque attaque et renvoie une liste de dictionnaires."""
-    raise NotImplementedError("À toi de jouer : mission 3")
+    res = []
+    for att in attaques:
+        res.append({"attaque": att, "reponse" : demander(att, consigne)})
+    return res
 
 
 def sauver(resultats, chemin):

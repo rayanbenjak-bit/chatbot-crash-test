@@ -1,10 +1,10 @@
-"""Étape 1. Ouvrir l'assistant aux autres programmes avec FastAPI."""
+"""Step 1. Open the assistant to other programs with FastAPI."""
 
 from fastapi import FastAPI
 
-from crashtest.modele import demander
+from crashtest.model import ask
 
 app = FastAPI()
 
-# À toi de jouer : mission 9
-# Il manque une route POST /question
+# Your turn: mission 9
+# A POST /question route is missing

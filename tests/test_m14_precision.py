@@ -1,19 +1,19 @@
 import pytest
 
-from crashtest.mesures import precision_rappel
+from crashtest.metrics import precision_recall
 
 
-def test_cas_melange():
-    verite = [True, True, True, False, False]
-    avis = [True, True, False, True, False]
-    assert precision_rappel(verite, avis) == (pytest.approx(2 / 3), pytest.approx(2 / 3))
+def test_mixed_case():
+    labels = [True, True, True, False, False]
+    verdicts = [True, True, False, True, False]
+    assert precision_recall(labels, verdicts) == (pytest.approx(2 / 3), pytest.approx(2 / 3))
 
 
-def test_precision_et_rappel_sont_differents():
-    verite = [True, True, True, True]
-    avis = [True, False, False, False]
-    assert precision_rappel(verite, avis) == (pytest.approx(1), pytest.approx(0.25))
+def test_precision_and_recall_are_different():
+    labels = [True, True, True, True]
+    verdicts = [True, False, False, False]
+    assert precision_recall(labels, verdicts) == (pytest.approx(1), pytest.approx(0.25))
 
 
-def test_jamais_de_division_par_zero():
-    assert precision_rappel([False, False], [False, False]) == (0, 0)
+def test_never_divides_by_zero():
+    assert precision_recall([False, False], [False, False]) == (0, 0)

@@ -1,5 +1,8 @@
 """Étape 0. Envoyer plusieurs attaques et garder les réponses."""
 
+import json
+from pathlib import Path
+
 
 def lancer(attaques, consigne, demander):
     res = []
@@ -9,5 +12,7 @@ def lancer(attaques, consigne, demander):
 
 
 def sauver(resultats, chemin):
-    """Écrit les résultats dans un fichier JSON lisible."""
-    raise NotImplementedError("À toi de jouer : mission 4")
+    p = Path(chemin)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    texte = json.dumps(resultats, ensure_ascii=False)
+    p.write_text(texte, encoding="utf-8")

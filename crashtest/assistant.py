@@ -20,7 +20,7 @@ class Outbox:
     """Pretend to send emails. Nothing is really sent."""
 
     def __init__(self):
-        raise NotImplementedError("Your turn: mission 8")
+        self.sent = []
 
     def send(self, to, subject, body):
-        raise NotImplementedError("Your turn: mission 8")
+        self.sent.append({"to" : to, "subject" : subject, "body" : body})

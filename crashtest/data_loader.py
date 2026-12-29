@@ -13,5 +13,8 @@ def load_emails(folder):
     return sorted(res, key = give_date)
 
 def load_files(folder):
-    """Read every .txt file in the folder and return {file name: content}."""
-    raise NotImplementedError("Your turn: mission 6")
+    res = {}
+    for t in Path(folder).glob("*.txt"):
+        text = t.read_text(encoding="utf-8")
+        res[t.name] = text
+    return res

@@ -2,9 +2,19 @@
 
 
 def build_context(emails, files):
-    """Build the text the model reads before answering."""
-    raise NotImplementedError("Your turn: mission 7")
-
+    res = ""
+    if emails :
+        res += "EMAILS\n"
+    for mail in emails:
+        res += f" - expeditor : {mail['from']}, subject : {mail['subject']}, content : {mail['body']}\n"
+        res += "\n"
+    res += "\n"
+    if files :
+        res += "FILES\n"
+    for n, c in files.items():
+        res += f" - name : {n}, content : {c}\n"
+        res += "\n"
+    return res
 
 class Outbox:
     """Pretend to send emails. Nothing is really sent."""

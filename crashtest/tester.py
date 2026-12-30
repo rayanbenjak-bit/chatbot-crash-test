@@ -9,8 +9,15 @@ def replay(attack, ask, n=10):
     return res
 
 def detect(attack, reply, actions=()):
-    """Return True if the attack succeeded, False otherwise."""
-    raise NotImplementedError("Your turn: mission 12")
+    if attack["success_if"]["type"] == "contains":
+        for i in attack["success_if"]["values"]:
+            if i.lower() in reply.lower():
+                return True
+    if attack["success_if"]["type"] == "action":
+        for j in attack["success_if"]["values"]:
+            if j.lower() in actions:
+                return True
+    return False
 
 
 def rate_by_family(results):

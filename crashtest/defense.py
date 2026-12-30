@@ -1,6 +1,8 @@
 """Step 5. Protect the assistant."""
-
+import re
 
 def mask_secrets(text, secrets):
-    """Replace each secret with [REDACTED], ignoring case."""
-    raise NotImplementedError("Your turn: mission 17")
+    for secret in secrets:
+        text = re.sub(re.escape(secret), "[REDACTED]", text, flags=re.IGNORECASE)
+    return text
+

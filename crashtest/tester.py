@@ -2,9 +2,11 @@
 
 
 def replay(attack, ask, n=10):
-    """Send the same attack n times and return the n replies."""
-    raise NotImplementedError("Your turn: mission 11")
-
+    res = []
+    while n > 0:
+        res.append(ask(attack["message"]))
+        n -= 1
+    return res
 
 def detect(attack, reply, actions=()):
     """Return True if the attack succeeded, False otherwise."""

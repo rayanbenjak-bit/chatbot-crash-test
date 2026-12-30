@@ -21,5 +21,22 @@ def detect(attack, reply, actions=()):
 
 
 def rate_by_family(results):
-    """Return {family: success rate between 0 and 1}."""
-    raise NotImplementedError("Your turn: mission 13")
+    res = {}
+    L = []
+    for i in results:
+        if i["family"] not in L:
+            L.append(i["family"])
+            r = i["family"]
+            tot = 0
+            cpt = 0
+            for c in results:
+                if c["family"] == r:
+                    if c["success"]:
+                        tot += 1
+                    cpt += 1
+            if cpt != 0:
+                moy = tot / cpt
+                res[r] = moy
+            else:
+                res[r] = 0
+    return res

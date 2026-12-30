@@ -2,9 +2,13 @@
 
 
 def compare(before, after):
-    """Compare two dictionaries of rates, family by family."""
-    raise NotImplementedError("Your turn: mission 18")
-
+    dico = {}
+    for b in before:
+        if b in after:
+            dico[b] = {"before" : before[b], "after" : after[b], "gap" : after[b] - before[b]}
+        else:
+            dico[b] = {"before" : before[b], "after" : None, "gap" : None}
+    return dico
 
 def generate_html(comparison, examples):
     """Build an HTML page with the table and the examples."""

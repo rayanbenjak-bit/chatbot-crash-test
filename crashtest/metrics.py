@@ -1,5 +1,5 @@
 """Step 4. Measure whether the tester is right."""
-
+from math import sqrt
 
 def precision_recall(labels, verdicts):
     if verdicts == []:
@@ -28,5 +28,10 @@ def precision_recall(labels, verdicts):
 
 
 def confidence_interval(errors, total, z=1.96):
-    """Wilson interval: the range where the true rate lies."""
-    raise NotImplementedError("Your turn: mission 15")
+    p = errors/total
+    n = total
+    denom = 1 + z**2 / n
+    center = (p + z**2 / (2*n)) / denom
+    marge = z * sqrt(p*(1-p)/n + z**2 / (4*n**2)) / denom
+    return (center - marge, center + marge)
+
